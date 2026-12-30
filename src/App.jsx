@@ -1,11 +1,16 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  NODES, EDGES, CORRECTIONS, CORRECTION, NAIVE_STALE, STEP_SECONDS, applyCorrections, actionsFor,
+  NODES, EDGES, LANES, CORRECTIONS, CORRECTION, NAIVE_STALE, STEP_SECONDS, applyCorrections, actionsFor, relationsFor,
 } from "./mechanism.js";
 
 const W = 1160, H = 596, CW = 210, CH = 106;
-const SHORT = { M1: "certification", M2: "3-day delivery", M3: "lowest quote", D1: "medical approval", D2: "vendor ranking" };
+const SHORT = {
+  M1: "certification", M2: "3-day delivery", M3: "lowest quote",
+  D1: "medical approval", D2: "vendor ranking",
+  X1: "order #4821", X2: "preferred list", X3: "packaging order",
+};
+const MOBILE_MIN_SCALE = 0.66;
 
 const STAGES = {
   recall: [
@@ -77,6 +82,19 @@ function useDelayed(value, delaySec, reduced) {
     return () => clearTimeout(t);
   }, [value, delaySec, reduced]);
   return shown;
+}
+
+function useNarrow(query = "(max-width: 779px)") {
+  const [narrow, setNarrow] = useState(() => (typeof window !== "undefined" ? window.matchMedia(query).matches : false));
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia(query);
+    const onChange = (ev) => setNarrow(ev.matches);
+    setNarrow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [query]);
+  return narrow;
 }
 
 const KindIcon = ({ kind }) => {
@@ -179,24 +197,219 @@ function Edge({ e, view, focus, reduced, replayKey }) {
   );
 }
 
+/* ---------- narrow-screen progressive list view ---------- */
+
+function MobileNodeRow({ id, view, sim, mode, stage, selected, connected, dimmed, edgeKinds, onToggle, onJump, reduced }) {
+  const n = NODES[id];
+  const status = useDelayed(view.status, view.delay, reduced);
+  const shown = view.delay && status !== view.status ? (view.prior || status) : status;
+  const deleted = shown === "deleted";
+  const rel = relationsFor(id, sim);
+  const hasIncoming = rel.incoming.length > 0;
+  const hasOutgoing = rel.outgoing.length > 0;
+  const showCorrectionTag = mode === "recall" && stage === "correction" && id === CORRECTION.target;
+
+  const isSourceBroken = (fromId) => {
+    if (mode === "naive") return fromId === CORRECTION.target && stage !== "before";
+    return edgeKinds[`${fromId}-${id}`] === "broken";
+  };
+
+  return (
+    <div
+      id={`mnode-${id}`}
+      className={`mnode s-${shown} k-${n.kind}${view.dim ? " dim" : ""}${selected ? " selected" : ""}${connected ? " connected" : ""}${dimmed ? " rel-dim" : ""}`}
+    >
+      <button
+        type="button"
+        className="mnode-btn"
+        aria-expanded={selected}
+        onClick={() => onToggle(id)}
+      >
+        <div className="node-top">
+          <span className="kind"><KindIcon kind={n.kind} /></span>
+          <span className="mnode-right">
+            <span className="pill">
+              <StatusGlyph status={shown} />{PILL[shown]}
+            </span>
+            <span className="mnode-chev" aria-hidden>{selected ? "−" : "+"}</span>
+          </span>
+        </div>
+        <div className={`title${deleted ? " m-deleted-title" : ""}`}>{n.title}</div>
+        <div className="note m-note">{deleted ? "Memory deleted — no record left of what relied on it" : subline(id, shown, sim)}</div>
+        {(hasIncoming || hasOutgoing) && (
+          <div className="mrel-summary">
+            {hasIncoming && (
+              <span className="mrel-line">
+                <em>From:</em>{" "}
+                {rel.incoming.map((g, gi) => (
+                  <React.Fragment key={g.index}>
+                    {gi > 0 && <strong className="mrel-or"> or </strong>}
+                    {g.supports.map((s, si) => {
+                      const ek = edgeKinds[`${s.id}-${id}`] || "base";
+                      return (
+                        <React.Fragment key={s.id}>
+                          {si > 0 && " + "}
+                          <span className={`mchip e-${ek}`}>{SHORT[s.id]}</span>
+                        </React.Fragment>
+                      );
+                    })}
+                  </React.Fragment>
+                ))}
+              </span>
+            )}
+            {hasOutgoing && (
+              <span className="mrel-line">
+                <em>Feeds:</em>{" "}
+                {rel.outgoing.map((toId) => {
+                  const ek = edgeKinds[`${id}-${toId}`] || "base";
+                  return <span key={toId} className={`mchip e-${ek}`}>{SHORT[toId]}</span>;
+                })}
+              </span>
+            )}
+          </div>
+        )}
+      </button>
+
+      {showCorrectionTag && (
+        <div className="m-correction-tag">
+          <StatusGlyph status="corrected" /> {CORRECTION.source}: {CORRECTION.badge}
+        </div>
+      )}
+
+      {selected && (
+        <div className="mnode-detail">
+          {hasIncoming && (
+            <div className="mdetail-block">
+              <div className="mdetail-label">Depends on</div>
+              <ul className="mdetail-list">
+                {rel.incoming.map((g, gi) => {
+                  const groupBroken = mode === "naive"
+                    ? g.supports.some((s) => s.id === CORRECTION.target && stage !== "before")
+                    : !g.holding && (stage === "reeval" || stage === "after");
+                  const groupHold = mode === "recall" && g.holding && (stage === "reeval" || stage === "after");
+                  return (
+                    <li key={g.index} className={`mdetail-group${groupHold ? " hold" : groupBroken ? " lost" : ""}`}>
+                      {rel.incoming.length > 1 && <span className="mpath-tag">Path {gi + 1}{groupHold ? " · holds" : groupBroken ? " · lost" : ""}</span>}
+                      <div className="mjump-row">
+                        {g.supports.map((s) => {
+                          const broken = isSourceBroken(s.id);
+                          return (
+                            <button
+                              key={s.id}
+                              type="button"
+                              className={`mjump${broken ? " broken" : groupHold ? " hold" : ""}`}
+                              onClick={() => onJump(s.id)}
+                            >
+                              {SHORT[s.id]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+          {hasOutgoing && (
+            <div className="mdetail-block">
+              <div className="mdetail-label">Feeds into</div>
+              <div className="mjump-row">
+                {rel.outgoing.map((toId) => {
+                  const ek = edgeKinds[`${id}-${toId}`] || "base";
+                  return (
+                    <button key={toId} type="button" className={`mjump e-${ek}`} onClick={() => onJump(toId)}>
+                      → {SHORT[toId]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          {!hasIncoming && !hasOutgoing && (
+            <p className="mdetail-empty">Standalone item.</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobileGraph({ mode, stage, sim, reduced }) {
+  const [selected, setSelected] = useState(null);
+  const views = Object.fromEntries(Object.keys(NODES).map((id) => [id, nodeView(id, mode, stage, sim)]));
+  const statuses = Object.fromEntries(Object.entries(views).map(([id, v]) => [id, v.status]));
+  const edgeKinds = Object.fromEntries(EDGES.map((e) => [e.id, edgeView(e, mode, stage, statuses, sim).kind]));
+
+  const neighbors = useMemo(() => {
+    if (!selected) return new Set();
+    const set = new Set();
+    for (const e of EDGES) {
+      if (e.from === selected) set.add(e.to);
+      if (e.to === selected) set.add(e.from);
+    }
+    return set;
+  }, [selected]);
+
+  const onToggle = useCallback((id) => setSelected((cur) => (cur === id ? null : id)), []);
+  const onJump = useCallback((id) => {
+    setSelected(id);
+    const el = document.getElementById(`mnode-${id}`);
+    el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  }, [reduced]);
+
+  return (
+    <div className="mgraph" aria-label="Dependency list">
+      <p className="mgraph-hint">Tap any item to inspect its support paths and jump along links.</p>
+      {LANES.map((lane) => (
+        <section key={lane.key} className="mlane" aria-label={lane.label}>
+          <div className="mlane-head">{lane.label}</div>
+          <div className="mlane-list">
+            {lane.ids.map((id) => (
+              <MobileNodeRow
+                key={`${id}-${mode}`}
+                id={id}
+                view={views[id]}
+                sim={sim}
+                mode={mode}
+                stage={stage}
+                selected={selected === id}
+                connected={selected ? neighbors.has(id) : false}
+                dimmed={selected ? selected !== id && !neighbors.has(id) : false}
+                edgeKinds={edgeKinds}
+                onToggle={onToggle}
+                onJump={onJump}
+                reduced={reduced}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- graph canvas ---------- */
 
-function Graph({ mode, stage, sim, reduced, replayKey }) {
+function Graph({ mode, stage, sim, reduced, replayKey, scrollable }) {
   const wrap = useRef(null);
   const [scale, setScale] = useState(1);
   const [hover, setHover] = useState(null);
   useLayoutEffect(() => {
-    const ro = new ResizeObserver(([en]) => setScale(Math.min(1.15, en.contentRect.width / W)));
+    const ro = new ResizeObserver(([en]) => {
+      const fit = en.contentRect.width / W;
+      setScale(scrollable ? Math.max(MOBILE_MIN_SCALE, Math.min(1.15, fit)) : Math.min(1.15, fit));
+    });
     ro.observe(wrap.current);
     return () => ro.disconnect();
-  }, []);
+  }, [scrollable]);
 
   const views = Object.fromEntries(Object.keys(NODES).map((id) => [id, nodeView(id, mode, stage, sim)]));
   const statuses = Object.fromEntries(Object.entries(views).map(([id, v]) => [id, v.status]));
   const focusOf = (e) => (!hover ? null : e.to === hover || e.from === hover ? "in" : "out");
 
-  return (
-    <div className="graph-wrap" ref={wrap} style={{ height: H * scale }}>
+  const canvas = (
+    <div className="graph-wrap" ref={wrap} style={{ height: H * scale, minWidth: scrollable ? W * MOBILE_MIN_SCALE : undefined }}>
       <div className="graph" style={{ width: W, height: H, transform: `scale(${scale})` }}>
         <div className="lane" style={{ left: 14, width: 242 }}><span>Memories</span></div>
         <div className="lane" style={{ left: 314, width: 542 }}><span>Inferences</span></div>
@@ -231,6 +444,14 @@ function Graph({ mode, stage, sim, reduced, replayKey }) {
           )}
         </AnimatePresence>
       </div>
+    </div>
+  );
+
+  if (!scrollable) return canvas;
+  return (
+    <div className="graph-scroll-wrap">
+      <p className="mgraph-hint">Swipe horizontally to pan the full three-column graph.</p>
+      <div className="graph-scroll">{canvas}</div>
     </div>
   );
 }
@@ -389,7 +610,9 @@ function PortfolioBrief() {
 
 export default function App() {
   const reduced = useReducedMotion();
+  const narrow = useNarrow();
   const [mode, setMode] = useState("recall");
+  const [mobileView, setMobileView] = useState("list");
   const [step, setStep] = useState(0);
   const [replay, setReplay] = useState(0);
   const [activeFaults, setActiveFaults] = useState([CORRECTION.target]);
@@ -475,7 +698,21 @@ export default function App() {
 
       <main className="main">
         <section className="stage-card">
-          <Graph mode={mode} stage={stage} sim={sim} reduced={reduced} replayKey={replay} />
+          {narrow && (
+            <div className="view-switch" role="group" aria-label="Diagram view">
+              <button type="button" aria-pressed={mobileView === "list"} className={mobileView === "list" ? "on" : ""} onClick={() => setMobileView("list")}>
+                Dependency list
+              </button>
+              <button type="button" aria-pressed={mobileView === "graph"} className={mobileView === "graph" ? "on" : ""} onClick={() => setMobileView("graph")}>
+                Full graph
+              </button>
+            </div>
+          )}
+          {narrow && mobileView === "list" ? (
+            <MobileGraph mode={mode} stage={stage} sim={sim} reduced={reduced} />
+          ) : (
+            <Graph mode={mode} stage={stage} sim={sim} reduced={reduced} replayKey={replay} scrollable={narrow} />
+          )}
           <nav className="stepper" aria-label="Walkthrough">
             <ol>
               {stages.map((s, i) => (

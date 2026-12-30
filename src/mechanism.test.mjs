@@ -4,6 +4,7 @@ import {
   NODES,
   JUSTIFICATIONS,
   EDGES,
+  LANES,
   CORRECTION,
   CORRECTIONS,
   CASCADE,
@@ -12,6 +13,7 @@ import {
   NAIVE_STALE,
   applyCorrections,
   actionsFor,
+  relationsFor,
 } from "./mechanism.js";
 
 test("baseline graph has valid nodes, justifications, and edges", () => {
@@ -89,4 +91,38 @@ test("repeat correction M1 + M2 invalidates X2 backup support while X3 remains u
   // Action summary reflects X2 status change
   assert.equal(actionsFor(["M1"]).X2.tone, "justified");
   assert.equal(actionsFor(["M1", "M2"]).X2.tone, "invalid");
+});
+
+test("LANES partitions every graph node exactly once", () => {
+  const laneIds = LANES.flatMap((l) => l.ids).sort();
+  assert.deepEqual(laneIds, Object.keys(NODES).sort());
+  assert.deepEqual(LANES.map((l) => l.key), ["memory", "inference", "decision"]);
+});
+
+test("relationsFor preserves incoming justification groups and outgoing links across M1 and M1+M2", () => {
+  const x2M1 = relationsFor("X2", ["M1"]);
+  assert.equal(x2M1.incoming.length, 2);
+  assert.equal(x2M1.incoming[0].holding, false);
+  assert.deepEqual(x2M1.incoming[0].supports, [{ id: "D1", valid: false }]);
+  assert.equal(x2M1.incoming[1].holding, true);
+  assert.deepEqual(x2M1.incoming[1].supports, [
+    { id: "M2", valid: true },
+    { id: "M3", valid: true },
+  ]);
+  assert.deepEqual(x2M1.outgoing, []);
+
+  // Accepting pre-computed state matches array input deterministically
+  const m1m2State = applyCorrections(["M1", "M2"]);
+  assert.deepEqual(relationsFor("X2", m1m2State), relationsFor("X2", ["M1", "M2"]));
+  const x2M1M2 = relationsFor("X2", m1m2State);
+  assert.equal(x2M1M2.incoming[0].holding, false);
+  assert.equal(x2M1M2.incoming[1].holding, false);
+  assert.deepEqual(x2M1M2.incoming[1].supports, [
+    { id: "M2", valid: false },
+    { id: "M3", valid: true },
+  ]);
+
+  // Outgoing links preserved for root and untouched nodes
+  assert.deepEqual(relationsFor("M1", ["M1"]).outgoing, ["D1"]);
+  assert.deepEqual(relationsFor("M3", m1m2State).outgoing, ["X2", "X3"]);
 });

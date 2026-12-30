@@ -173,6 +173,32 @@ export function actionsFor(faultIds) {
   return out;
 }
 
+export const LANES = [
+  { key: "memory", label: "Memories", ids: ["M1", "M2", "M3"] },
+  { key: "inference", label: "Inferences", ids: ["D1", "D2"] },
+  { key: "decision", label: "Decisions", ids: ["X2", "X1", "X3"] },
+];
+
 export const ACTIONS = actionsFor([CORRECTION.target]);
+
+// Deterministic relationship lookup for progressive detail views (mobile list / inspector).
+// Accepts either a correction id array or an applyCorrections() result.
+export function relationsFor(id, stateOrFaults) {
+  const state = Array.isArray(stateOrFaults) || typeof stateOrFaults === "string"
+    ? applyCorrections(stateOrFaults)
+    : stateOrFaults;
+  const isValid = (nid) => {
+    if (state.corrected.includes(nid)) return false;
+    const r = state.results[nid];
+    return r ? r.status === "justified" : true;
+  };
+  const js = JUSTIFICATIONS[id] || [];
+  const incoming = js.map((supports, index) => {
+    const items = supports.map((from) => ({ id: from, valid: isValid(from) }));
+    return { index, supports: items, holding: items.every((s) => s.valid) };
+  });
+  const outgoing = [...new Set(EDGES.filter((e) => e.from === id).map((e) => e.to))];
+  return { incoming, outgoing };
+}
 
 export const STEP_SECONDS = 0.9; // one hop of the cascade animation
