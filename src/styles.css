@@ -375,3 +375,38 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ring { animation: none; }
   * { transition-duration: 0s !important; }
 }
+
+/* Portfolio framing around the existing interactive walkthrough */
+.exhibit-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(40px, 6vw, 90px) clamp(24px, 6vw, 100px); background: #eef3f1; }
+.exhibit-copy { max-width: 660px; }
+.exhibit-meta { color: #385a4d; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.exhibit-copy h1 { margin: 20px 0 24px; max-width: 15ch; font-size: clamp(36px, 4.4vw, 66px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; }
+.exhibit-copy p:not(.exhibit-meta):not(.exhibit-boundary) { color: #3e504b; font-size: 16px; line-height: 1.65; max-width: 60ch; }
+.exhibit-copy .exhibit-lede { font-size: 19px !important; line-height: 1.55 !important; color: #1b3329 !important; }
+.exhibit-links { display: flex; flex-wrap: wrap; gap: 14px 25px; align-items: center; margin: 28px 0; }
+.exhibit-links a { color: #164d37; font-weight: 700; text-underline-offset: 4px; }
+.exhibit-links a:first-child { background: #174f39; color: white; padding: 13px 18px; border-radius: 8px; text-decoration: none; }
+.exhibit-links a:first-child:hover { background: #0e3b2a; }
+.exhibit-boundary { color: #526c60; font-size: 12px; line-height: 1.5; }
+.original-ui { margin: 0; min-width: 0; }
+.original-ui img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 36px rgba(26, 56, 42, .14); }
+.original-ui figcaption { color: #526c60; margin-top: 12px; font-size: 12px; line-height: 1.5; }
+.walkthrough-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 52px 28px 22px; }
+.walkthrough-heading h2, .evidence h2 { margin: 0 0 8px; font-size: clamp(27px, 3vw, 38px); letter-spacing: -.025em; }
+.walkthrough-heading p { margin: 0; color: var(--ink-2); line-height: 1.5; }
+.evidence { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); gap: 50px; padding: 64px clamp(28px, 6vw, 100px); background: #eaf0ed; }
+.evidence-heading p, .evidence-body p { color: #40534b; line-height: 1.65; }
+.evidence-body { max-width: 780px; }
+.evidence-body article + article { border-top: 1px solid #c9d8cf; margin-top: 28px; padding-top: 24px; }
+.evidence-body h3 { margin: 0 0 12px; font-size: 19px; }
+.evidence-body p { margin: 0 0 12px; }
+@media (max-width: 850px) {
+  .exhibit-intro { grid-template-columns: 1fr; gap: 30px; padding: 40px 20px; }
+  .exhibit-copy h1 { font-size: clamp(36px, 9vw, 54px); }
+  .walkthrough-heading { display: block; padding: 40px 20px 18px; }
+  .walkthrough-heading > p { margin-top: 12px; }
+  .evidence { grid-template-columns: 1fr; gap: 20px; padding: 45px 20px; }
+}
+/* Keep the exhibit and the walkthrough within the device viewport. */
+.app { width: 100%; min-width: 0; overflow-x: clip; }
+.exhibit-intro, .exhibit-copy, .stage-card, .main, .evidence { min-width: 0; }

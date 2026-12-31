@@ -581,26 +581,31 @@ function Legend({ mode }) {
   );
 }
 
+function ExhibitIntro() {
+  const [showImage, setShowImage] = useState(true);
+  return (
+    <section className="exhibit-intro" aria-labelledby="exhibit-title">
+      <div className="exhibit-copy">
+        <p className="exhibit-meta">MongoDB Agents in Context Toronto / Team hackathon project / 2026</p>
+        <h1 id="exhibit-title">When an agent's memory is wrong, what else needs to change?</h1>
+        <p className="exhibit-lede">Recall explored governed agent memory through a synthetic video feed. A parent could set a rule, inspect why a video appeared, and retract a memory, then see which recommendations depended on it.</p>
+        <p>The team's idea: trace the consequences of a correction, preserve decisions with independent support, and leave a reason for what changed.</p>
+        <div className="exhibit-links"><a href="#walkthrough">Explore the correction walkthrough <span aria-hidden="true">-&gt;</span></a><a href="#evidence">Read the evidence</a></div>
+        <p className="exhibit-boundary">Portfolio exhibit / invented cases / browser only / no live model or database</p>
+      </div>
+      {showImage && <figure className="original-ui"><img src="./original-ui.png" alt="The original Governed Feed interface from the team hackathon project" onError={() => setShowImage(false)} /><figcaption>The original team interface, populated with synthetic fixtures for this capture. This is not a live or evaluated recommendation result.</figcaption></figure>}
+    </section>
+  );
+}
+
 function PortfolioBrief() {
   return (
-    <section className="brief" aria-label="Project summary">
-      <div className="brief-grid">
-        <div className="brief-item">
-          <h3>What</h3>
-          <p><strong>Recall</strong> is a governed agent-memory walkthrough: correct a bad memory as a tombstone instead of deleting history, trace what relied on it, and preserve unrelated or independently supported decisions.</p>
-        </div>
-        <div className="brief-item">
-          <h3>How</h3>
-          <p>Pure deterministic truth-maintenance graph (tombstone → BFS trace → topological support check). Runs fully offline on synthetic data—no database, external APIs, or live inference.</p>
-        </div>
-        <div className="brief-item">
-          <h3>How well</h3>
-          <p>Unit checks verify single invalidation (D1, D2, X1), backup-support survival (X2), untouched item (X3), idempotent re-application (M1), and cumulative 2nd fault (M2). Live team eval numbers are omitted here because they require external LLM calls and measure synthetic memory-backed share, not recommendation relevance.</p>
-        </div>
-      </div>
-      <div className="brief-credit">
-        <span><strong>Team baseline</strong> (MongoDB Agents in Context Toronto Hackathon, Nov 2026): Aniket (<code>core/</code>) · Greatness (<code>rust/</code>, <code>data/</code>, <code>mock/</code>, <code>OPS/</code>) · David (<code>compiler/</code>, <code>eval/</code>) · Jasmine (<code>harness/</code>, <code>ui/</code>).</span>
-        <span><strong>Individual follow-on:</strong> Standalone offline walkthrough, repeat-correction verification, and portfolio summary (private; group repo unchanged).</span>
+    <section className="evidence" id="evidence" aria-labelledby="evidence-title">
+      <div className="evidence-heading"><h2 id="evidence-title">Evidence, with boundaries</h2><p>Two kinds of work, separated by time and scope.</p></div>
+      <div className="evidence-body">
+        <article><h3>The team project</h3><p>At the MongoDB hackathon, Greatness, Aniket, David and Jasmine built the governed-memory concept together. Aniket worked on the core; David on the compiler and evaluation; Jasmine on the harness and UI; Greatness on data, mock, operations and Rust.</p><p>The original product used a synthetic video feed to demonstrate rules, explanations and memory retraction. The demo PIN was a confirmation device, not production authentication. An archived offline reference-rule scenario recalled and replayed two decisions, preserved one with independent support, and left six untouched. This is one invented scenario, not a deployment result.</p></article>
+        <article><h3>Aniket's later individual work</h3><p>The supplier graph above is a separate, deterministic explanation of the same correction idea, not the original feed or a live run of the team system. Its checks cover a single correction, independent support, an untouched decision, re-applying the same correction and adding a second fault.</p><p>A later rank-effect evaluation used invented fixtures to distinguish an observed effect from a verified no-op. Its 19 tests completed with no failures or errors. In a read-only review of the archived offline evaluation, 3 of 8 suppress rows passed despite having no matching item in the baseline; all 6 prioritize rows had a match move up.</p></article>
+        <article><h3>What the results do not prove</h3><p>Those 19 tests check the evaluator and selected planner/slate behavior; they are not a product accuracy score. The follow-on did not test the MongoDB engine, live model, database scoping or repeat behavior of the real retraction endpoint. The graph's repeat correction is a simulation, not a claim about that endpoint.</p></article>
       </div>
     </section>
   );
@@ -674,6 +679,8 @@ export default function App() {
 
   return (
     <div className="app">
+      <ExhibitIntro />
+      <div className="walkthrough-heading" id="walkthrough"><div><h2>Follow a correction</h2><p>Aniket's later individual simulation / invented supplier case</p></div><p>Step through a correction, compare deletion, then try a second fault.</p></div>
       <header className="top">
         <div className="brand">
           <svg viewBox="0 0 24 24" aria-hidden className="logo">
