@@ -9,8 +9,8 @@ A small web page that shows how taking back one memory changes only the decision
 
 ## Where things live
 
-- Current version: the private repo `aniketqxp/recall-demo`. Every task starts from it and ends in it.
-- Old unsorted changes: branches named `leftovers/<date>` in the private repo. Lines of work that never joined: `before-<date>/*`.
+- Current version: the public repo `aniketqxp/mongodb-hackathon`, in this folder. Every task starts from it, and finished work goes straight into it.
+- Old unsorted changes: kept privately by the owner, not in this repo.
 - Data: No stored data.
 
 ## Decisions

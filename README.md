@@ -77,6 +77,8 @@ The compiler service runs with `uvicorn compiler.app:app --port 8002`.
 | `mock/`, `shared/`, `scripts/` | Mock API, `get_llm()`, precommit checks |
 | `OPS/` | Contract, owners, status, blockers, kickoff |
 | `docs/` | [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md) |
+| `recall-demo/` | A small web page that shows the recall idea, added after the event (Aniket) |
+| `first-build/` | An early solo build of the core, kept for reference (Aniket) |
 
 ## Guardrails
 

@@ -9,13 +9,13 @@ The first build of the hackathon idea: memory that stays forgotten, on MongoDB A
 
 ## Where things live
 
-- Current version: the private repo `aniketqxp/mongodb-first-build`. Every task starts from it and ends in it.
-- Old unsorted changes: branches named `leftovers/<date>` in the private repo. Lines of work that never joined: `before-<date>/*`.
+- Current version: the public repo `aniketqxp/mongodb-hackathon`, in this folder. Every task starts from it, and finished work goes straight into it.
+- Old unsorted changes: kept privately by the owner, not in this repo.
 - Data: No stored data.
 
 ## Decisions
 
-- 2027-01-01: The submitted version is `aniketqxp/mongodb-hackathon-private`.
+- 2027-01-01: The submitted version is the rest of this repo. This folder is kept for reference.
 
 ## Tried, not kept
 

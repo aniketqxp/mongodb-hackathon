@@ -2,6 +2,8 @@
 
     python scripts/check.py          everything
     python scripts/check.py "tests"
+    python scripts/check.py "web demo"
+    python scripts/check.py "first build reads"
 """
 import os
 import shutil
@@ -28,7 +30,15 @@ def tests():
     python("-m", "pytest", "-q", "-p", "no:cacheprovider", needs=("pytest", "numpy"), requirements="compiler/requirements.txt", version="3.12")
 
 
-CHECKS = {"tests": tests}
+def web_demo():
+    run(sys.executable, "scripts/check.py", cwd="recall-demo")
+
+
+def first_build_reads():
+    run(sys.executable, "scripts/check.py", cwd="first-build")
+
+
+CHECKS = {"tests": tests, "web demo": web_demo, "first build reads": first_build_reads}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or CHECKS:
