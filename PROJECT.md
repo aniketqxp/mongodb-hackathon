@@ -15,7 +15,7 @@ A small web page that shows how taking back one memory changes only the decision
 
 ## Decisions
 
-- 2027-01-01: `exhibit-release/` is the frozen copy prepared for the portfolio. Its notes say what was staged.
+- 2027-01-01: `exhibit-release/` is the frozen copy prepared for the portfolio. Its notes say what was staged. `npm run build` overwrites that folder; the check builds elsewhere.
 
 ## Tried, not kept
 

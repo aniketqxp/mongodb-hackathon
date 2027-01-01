@@ -68,8 +68,9 @@ def tests():
 
 def site_opens():
     npm_install()
-    run("npm", "run", "build")
-    page_opens("index.html", "dist")
+    with tempfile.TemporaryDirectory() as out:
+        run("npx", "vite", "build", "--outDir", out, "--emptyOutDir")
+        page_opens("index.html", out)
 
 
 CHECKS = {"tests": tests, "site opens": site_opens}
