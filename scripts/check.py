@@ -3,23 +3,22 @@
     python scripts/check.py          everything
     python scripts/check.py "files read"
 """
+import ast
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import warnings
 from pathlib import Path
+from urllib.parse import unquote
+
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-import ast
-import json
-import re
-import warnings
-from urllib.parse import unquote
-
-
-def files_read(links=True):
+def read_all(links=True):
     """Every tracked note, data file and Python script can be read, and links between notes lead somewhere."""
     warnings.simplefilter("ignore")
     names = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0")
@@ -51,7 +50,7 @@ def run(*cmd, cwd=".", **env):
 
 
 def files_read():
-    files_read()
+    read_all()
 
 
 CHECKS = {"files read": files_read}
