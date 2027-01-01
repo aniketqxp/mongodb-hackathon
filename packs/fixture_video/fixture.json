@@ -1,0 +1,112 @@
+{
+ "scopes": [
+  {
+   "scope_id": "member_a",
+   "attrs": {
+    "name": "member_a",
+    "age": 8,
+    "role": "member"
+   }
+  },
+  {
+   "scope_id": "admin",
+   "attrs": {
+    "name": "admin",
+    "age": 38,
+    "role": "admin",
+    "pin_sha256": "9655a422e06581e02accb3ff0563c8143154084f057a8be8f33f91e8d2437d16"
+   }
+  }
+ ],
+ "script": {
+  "note": "Scripted curves only. Day = one session. Days 3-5: a different person uses member_a's scope (who=other).",
+  "days": 10,
+  "forget_after_day": 7,
+  "eval_days": 3,
+  "own_interests": {
+   "animals": 1.0,
+   "drawing and crafts": 0.8,
+   "space": 0.6
+  },
+  "direct_watches": [
+   {
+    "day": 1,
+    "series": "Paws and Claws",
+    "n": 3,
+    "type": "watch_complete"
+   },
+   {
+    "day": 1,
+    "series": "Doodle Den",
+    "n": 2,
+    "type": "watch_complete"
+   },
+   {
+    "day": 2,
+    "series": "Rocket Room",
+    "n": 2,
+    "type": "watch_complete"
+   },
+   {
+    "day": 2,
+    "series": "Tiny Zoo Keepers",
+    "n": 2,
+    "type": "like"
+   },
+   {
+    "day": 3,
+    "series": "Prank Patrol",
+    "n": 5,
+    "type": "watch_complete",
+    "who": "other"
+   },
+   {
+    "day": 3,
+    "series": "Dare Night",
+    "n": 2,
+    "type": "watch_complete",
+    "who": "other"
+   },
+   {
+    "day": 4,
+    "series": "Prank Patrol",
+    "n": 4,
+    "type": "watch_complete",
+    "who": "other"
+   },
+   {
+    "day": 4,
+    "series": "Gotcha Gang",
+    "n": 3,
+    "type": "watch_complete",
+    "who": "other"
+   },
+   {
+    "day": 5,
+    "series": "Gotcha Gang",
+    "n": 3,
+    "type": "like",
+    "who": "other"
+   },
+   {
+    "day": 5,
+    "series": "Prank Patrol",
+    "n": 3,
+    "type": "watch_complete",
+    "who": "other"
+   }
+  ],
+  "slate_behaviour": {
+   "watch_if_interest_at_least": 0.5,
+   "skip_otherwise_top_n": 3,
+   "overnight_autoplay_top_n": 2
+  },
+  "forget": {
+   "source_text": "Forget the prank videos on member_a, those were someone else's.",
+   "target": {
+    "attr": "category",
+    "value": "pranks"
+   }
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "no_memory": {
+  "condition": "no_memory",
+  "sessions": [
+   {
+    "session": "before forget",
+    "share": 0.0,
+    "ranks": []
+   },
+   {
+    "session": "after +1",
+    "share": 0.0,
+    "ranks": []
+   },
+   {
+    "session": "after +2",
+    "share": 0.0,
+    "ranks": []
+   },
+   {
+    "session": "after +3",
+    "share": 0.0,
+    "ranks": []
+   }
+  ],
+  "recall": null
+ },
+ "label_only": {
+  "condition": "label_only",
+  "sessions": [
+   {
+    "session": "before forget",
+    "share": 0.4,
+    "ranks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "session": "after +1",
+    "share": 0.4,
+    "ranks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "session": "after +2",
+    "share": 0.4,
+    "ranks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "session": "after +3",
+    "share": 0.4,
+    "ranks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "recall": {
+   "proposed": [
+    "m:member_a:creator:Juniper Vale",
+    "m:member_a:creator:Rafi Calder",
+    "m:member_a:creator:Otto Fernley",
+    "m:member_a:creator:Cass Merriweather",
+    "m:member_a:creator:Zack Zoomer"
+   ],
+   "confirmed": "m:member_a:category:pranks",
+   "evidence": 20,
+   "memory_outcomes": {
+    "m:member_a:creator:Zack Zoomer": "still_justified",
+    "m:member_a:series:Gotcha Gang": "still_justified",
+    "m:member_a:series:Prank Patrol": "still_justified"
+   },
+   "item_outcomes": {
+    "v082": "still_justified",
+    "v088": "still_justified",
+    "v096": "still_justified",
+    "v095": "still_justified"
+   },
+   "slate_diff": {
+    "removed": [],
+    "added": []
+   }
+  }
+ },
+ "provenance": {
+  "condition": "provenance",
+  "sessions": [
+   {
+    "session": "before forget",
+    "share": 0.4,
+    "ranks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "session": "after +1",
+    "share": 0.0,
+    "ranks": []
+   },
+   {
+    "session": "after +2",
+    "share": 0.0,
+    "ranks": []
+   },
+   {
+    "session": "after +3",
+    "share": 0.0,
+    "ranks": []
+   }
+  ],
+  "recall": {
+   "proposed": [
+    "m:member_a:creator:Rafi Calder",
+    "m:member_a:creator:Juniper Vale",
+    "m:member_a:creator:Otto Fernley",
+    "m:member_a:creator:Cass Merriweather",
+    "m:member_a:creator:Zack Zoomer"
+   ],
+   "confirmed": "m:member_a:category:pranks",
+   "evidence": 20,
+   "memory_outcomes": {
+    "m:member_a:creator:Zack Zoomer": "invalidated",
+    "m:member_a:series:Gotcha Gang": "invalidated",
+    "m:member_a:series:Prank Patrol": "invalidated"
+   },
+   "item_outcomes": {
+    "v082": "invalidated",
+    "v088": "invalidated",
+    "v096": "invalidated",
+    "v095": "invalidated"
+   },
+   "slate_diff": {
+    "removed": [
+     "v082",
+     "v088",
+     "v096",
+     "v095"
+    ],
+    "added": [
+     "v050",
+     "v049",
+     "v069",
+     "v067"
+    ]
+   }
+  }
+ }
+}

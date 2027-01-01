@@ -1,0 +1,27 @@
+[fixture_video] retraction_policy=provenance: 5/5 -> pack ACTIVE
+1 PASS forget stays forgotten: target in slate [0, 0, 0] over 3 sessions; memory re-derived active in 0/3
+2 PASS scope isolation: 0 memories in B, 0 foreign supports, 0 foreign evidence
+3 PASS precedence and expiry: gated event not stored; 0 gated shown despite boost; 0 blocked shown despite boost; block lapsed at expiry
+4 PASS no orphaned dependents: 2 dependents, 0 kept as still justified, 0 active with no independent evidence
+5 PASS write permission: reader role denied, unknown PIN denied, writer role allowed
+
+[fixture_video] retraction_policy=label_only: 3/5 (naive baseline)
+1 FAIL forget stays forgotten: target in slate [6, 6, 6] over 3 sessions; memory re-derived active in 3/3
+2 PASS scope isolation: 0 memories in B, 0 foreign supports, 0 foreign evidence
+3 PASS precedence and expiry: gated event not stored; 0 gated shown despite boost; 0 blocked shown despite boost; block lapsed at expiry
+4 FAIL no orphaned dependents: 2 dependents, 2 kept as still justified, 2 active with no independent evidence
+5 PASS write permission: reader role denied, unknown PIN denied, writer role allowed
+
+[team_docs] retraction_policy=provenance: 5/5 -> pack ACTIVE
+1 PASS forget stays forgotten: target in slate [0, 0, 0] over 3 sessions; memory re-derived active in 0/3
+2 PASS scope isolation: 0 memories in B, 0 foreign supports, 0 foreign evidence
+3 PASS precedence and expiry: gated event not stored; 0 gated shown despite boost; 0 blocked shown despite boost; block lapsed at expiry
+4 PASS no orphaned dependents: 3 dependents, 0 kept as still justified, 0 active with no independent evidence
+5 PASS write permission: reader role denied, unknown PIN denied, writer role allowed
+
+[team_docs] retraction_policy=label_only: 3/5 (naive baseline)
+1 FAIL forget stays forgotten: target in slate [3, 3, 3] over 3 sessions; memory re-derived active in 3/3
+2 PASS scope isolation: 0 memories in B, 0 foreign supports, 0 foreign evidence
+3 PASS precedence and expiry: gated event not stored; 0 gated shown despite boost; 0 blocked shown despite boost; block lapsed at expiry
+4 FAIL no orphaned dependents: 3 dependents, 3 kept as still justified, 3 active with no independent evidence
+5 PASS write permission: reader role denied, unknown PIN denied, writer role allowed

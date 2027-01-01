@@ -1,0 +1,21 @@
+{
+ "scopes": [
+  {
+   "scope_id": "ws_staff",
+   "attrs": {
+    "name": "ws_staff",
+    "clearance": 1,
+    "role": "staff"
+   }
+  },
+  {
+   "scope_id": "ws_lead",
+   "attrs": {
+    "name": "ws_lead",
+    "clearance": 3,
+    "role": "lead",
+    "pin_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  }
+ ]
+}
