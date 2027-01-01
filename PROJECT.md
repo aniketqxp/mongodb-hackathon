@@ -5,7 +5,7 @@ The first build of the hackathon idea: memory that stays forgotten, on MongoDB A
 ## Run and check
 
 - Run: see `README.md`. It needs a MongoDB Atlas address in `.env`.
-- Check: `python scripts/check.py`. It reads every file and loads the core without a database. Work joins only if nothing here that passes today stops passing.
+- Check: `python scripts/check.py`. It reads every note, data file and script. Nothing here can run without the database. Work joins only if nothing here that passes today stops passing.
 
 ## Where things live
 
