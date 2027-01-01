@@ -25,7 +25,7 @@ def python(*args, needs=(), requirements=None, version="3.13", cwd=".", **env):
 
 
 def tests():
-    python("-m", "pytest", "-q", "-p", "no:cacheprovider", needs=("pytest", "-r", "x")[:1], requirements="compiler/requirements.txt", version="3.12")
+    python("-m", "pytest", "-q", "-p", "no:cacheprovider", needs=("pytest", "numpy"), requirements="compiler/requirements.txt", version="3.12")
 
 
 CHECKS = {"tests": tests}
