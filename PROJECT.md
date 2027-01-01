@@ -9,9 +9,8 @@ Agent memory that can be corrected, expired and proven. Built by a team at the M
 
 ## Where things live
 
-- Current version: the private repo `aniketqxp/mongodb-hackathon-private`. Every task starts from it and ends in it.
-- Public copy: `aniketqxp/mongodb-hackathon`. It changes only when the owner asks for it.
-- Old unsorted changes: branches named `leftovers/<date>` in the private repo. Lines of work that never joined: `before-<date>/*`.
+- Current version: this public repo. Every task starts from it, and finished work goes straight into it.
+- Old unsorted changes: kept privately by the owner, not in this repo.
 - Data: Live data is in MongoDB Atlas. `data/` holds the made-up videos and packs.
 
 ## Decisions
