@@ -1,0 +1,43 @@
+{
+  "pack_id": "fixture_video",
+  "name": "Video feed fixture (development)",
+  "entity_types": {
+    "video": {
+      "attrs": ["title", "category", "series", "creator", "rating", "views"],
+      "levels": ["series", "creator", "category"],
+      "describe": "{title}. {series} by {creator}. Category: {category}.",
+      "popularity_attr": "views"
+    }
+  },
+  "signal_types": {
+    "watch_complete": {"sign": 1, "weight": 1.0, "confidence": 0.9},
+    "watch_partial": {"sign": 1, "weight": 0.5, "confidence": 0.6},
+    "autoplay": {"sign": 1, "weight": 0.4, "confidence": 0.5},
+    "like": {"sign": 1, "weight": 1.5, "confidence": 1.0},
+    "skip": {"sign": -1, "weight": 0.3, "confidence": 0.7}
+  },
+  "derivation": {
+    "method": "decayed_sum",
+    "half_life": 10,
+    "threshold": 0.8,
+    "level_weights": {"series": 1.0, "creator": 0.6, "category": 0.5}
+  },
+  "decision_types": {
+    "feed": {"entity_type": "video", "slate_size": 10, "candidates": 40, "diversity": {"attr": "series", "max": 2}}
+  },
+  "scope_key": "profile",
+  "roles": {
+    "admin": {"read": ["memory", "history", "why"], "write": ["directives"]},
+    "member": {"read": ["why"], "write": []}
+  },
+  "gate_rules": [
+    {"scope": {"attr": "age", "op": "lt", "value": 13},
+     "entity": {"attr": "rating", "op": "eq", "value": "teen"},
+     "reason": "rated teen; profile is under 13"}
+  ],
+  "directive_bindings": {
+    "block": {"words": ["no more", "block", "hide", "stop showing"], "targets": ["series", "creator", "category"]},
+    "boost": {"words": ["more", "show more", "encourage"], "targets": ["series", "creator", "category"]},
+    "forget": {"words": ["forget", "those weren't hers", "remove what you learned"], "targets": ["series", "creator", "category"]}
+  }
+}

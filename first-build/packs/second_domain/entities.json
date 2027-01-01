@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "d001",
+  "title": "Atlas migration: design note 1",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.324
+ },
+ {
+  "id": "d002",
+  "title": "Atlas migration: runbook 1",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.151
+ },
+ {
+  "id": "d003",
+  "title": "Atlas migration: postmortem 1",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.651
+ },
+ {
+  "id": "d004",
+  "title": "Atlas migration: status update 1",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.072
+ },
+ {
+  "id": "d005",
+  "title": "Atlas migration: RFC 1",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.536
+ },
+ {
+  "id": "d006",
+  "title": "Atlas migration: meeting notes 1",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.366
+ },
+ {
+  "id": "d007",
+  "title": "Atlas migration: design note 2",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.058
+ },
+ {
+  "id": "d008",
+  "title": "Atlas migration: runbook 2",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.507
+ },
+ {
+  "id": "d009",
+  "title": "Atlas migration: postmortem 2",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.037
+ },
+ {
+  "id": "d010",
+  "title": "Atlas migration: status update 2",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.434
+ },
+ {
+  "id": "d011",
+  "title": "Atlas migration: RFC 2",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.07
+ },
+ {
+  "id": "d012",
+  "title": "Atlas migration: meeting notes 2",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.091
+ },
+ {
+  "id": "d013",
+  "title": "Atlas migration: design note 3",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.425
+ },
+ {
+  "id": "d014",
+  "title": "Atlas migration: runbook 3",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.827
+ },
+ {
+  "id": "d015",
+  "title": "Atlas migration: postmortem 3",
+  "topic": "infrastructure",
+  "project": "Atlas migration",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.124
+ },
+ {
+  "id": "d016",
+  "title": "Billing revamp: design note 1",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.223
+ },
+ {
+  "id": "d017",
+  "title": "Billing revamp: runbook 1",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.627
+ },
+ {
+  "id": "d018",
+  "title": "Billing revamp: postmortem 1",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.948
+ },
+ {
+  "id": "d019",
+  "title": "Billing revamp: status update 1",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.577
+ },
+ {
+  "id": "d020",
+  "title": "Billing revamp: RFC 1",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.397
+ },
+ {
+  "id": "d021",
+  "title": "Billing revamp: meeting notes 1",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.976
+ },
+ {
+  "id": "d022",
+  "title": "Billing revamp: design note 2",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.047
+ },
+ {
+  "id": "d023",
+  "title": "Billing revamp: runbook 2",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.858
+ },
+ {
+  "id": "d024",
+  "title": "Billing revamp: postmortem 2",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.29
+ },
+ {
+  "id": "d025",
+  "title": "Billing revamp: status update 2",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.144
+ },
+ {
+  "id": "d026",
+  "title": "Billing revamp: RFC 2",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.118
+ },
+ {
+  "id": "d027",
+  "title": "Billing revamp: meeting notes 2",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.308
+ },
+ {
+  "id": "d028",
+  "title": "Billing revamp: design note 3",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.816
+ },
+ {
+  "id": "d029",
+  "title": "Billing revamp: runbook 3",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.181
+ },
+ {
+  "id": "d030",
+  "title": "Billing revamp: postmortem 3",
+  "topic": "payments",
+  "project": "Billing revamp",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.582
+ },
+ {
+  "id": "d031",
+  "title": "Onboarding flow: design note 1",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.639
+ },
+ {
+  "id": "d032",
+  "title": "Onboarding flow: runbook 1",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.372
+ },
+ {
+  "id": "d033",
+  "title": "Onboarding flow: postmortem 1",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.548
+ },
+ {
+  "id": "d034",
+  "title": "Onboarding flow: status update 1",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.063
+ },
+ {
+  "id": "d035",
+  "title": "Onboarding flow: RFC 1",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.06
+ },
+ {
+  "id": "d036",
+  "title": "Onboarding flow: meeting notes 1",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.206
+ },
+ {
+  "id": "d037",
+  "title": "Onboarding flow: design note 2",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.68
+ },
+ {
+  "id": "d038",
+  "title": "Onboarding flow: runbook 2",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.428
+ },
+ {
+  "id": "d039",
+  "title": "Onboarding flow: postmortem 2",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.314
+ },
+ {
+  "id": "d040",
+  "title": "Onboarding flow: status update 2",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.586
+ },
+ {
+  "id": "d041",
+  "title": "Onboarding flow: RFC 2",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.453
+ },
+ {
+  "id": "d042",
+  "title": "Onboarding flow: meeting notes 2",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.3
+ },
+ {
+  "id": "d043",
+  "title": "Onboarding flow: design note 3",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.794
+ },
+ {
+  "id": "d044",
+  "title": "Onboarding flow: runbook 3",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.699
+ },
+ {
+  "id": "d045",
+  "title": "Onboarding flow: postmortem 3",
+  "topic": "design",
+  "project": "Onboarding flow",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.244
+ },
+ {
+  "id": "d046",
+  "title": "Search relevance: design note 1",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.574
+ },
+ {
+  "id": "d047",
+  "title": "Search relevance: runbook 1",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.525
+ },
+ {
+  "id": "d048",
+  "title": "Search relevance: postmortem 1",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.875
+ },
+ {
+  "id": "d049",
+  "title": "Search relevance: status update 1",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.729
+ },
+ {
+  "id": "d050",
+  "title": "Search relevance: RFC 1",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.288
+ },
+ {
+  "id": "d051",
+  "title": "Search relevance: meeting notes 1",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.98
+ },
+ {
+  "id": "d052",
+  "title": "Search relevance: design note 2",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.118
+ },
+ {
+  "id": "d053",
+  "title": "Search relevance: runbook 2",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.418
+ },
+ {
+  "id": "d054",
+  "title": "Search relevance: postmortem 2",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.757
+ },
+ {
+  "id": "d055",
+  "title": "Search relevance: status update 2",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.152
+ },
+ {
+  "id": "d056",
+  "title": "Search relevance: RFC 2",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.489
+ },
+ {
+  "id": "d057",
+  "title": "Search relevance: meeting notes 2",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.039
+ },
+ {
+  "id": "d058",
+  "title": "Search relevance: design note 3",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.668
+ },
+ {
+  "id": "d059",
+  "title": "Search relevance: runbook 3",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.765
+ },
+ {
+  "id": "d060",
+  "title": "Search relevance: postmortem 3",
+  "topic": "ml",
+  "project": "Search relevance",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.573
+ },
+ {
+  "id": "d061",
+  "title": "Mobile release: design note 1",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.875
+ },
+ {
+  "id": "d062",
+  "title": "Mobile release: runbook 1",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.314
+ },
+ {
+  "id": "d063",
+  "title": "Mobile release: postmortem 1",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.695
+ },
+ {
+  "id": "d064",
+  "title": "Mobile release: status update 1",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.594
+ },
+ {
+  "id": "d065",
+  "title": "Mobile release: RFC 1",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.58
+ },
+ {
+  "id": "d066",
+  "title": "Mobile release: meeting notes 1",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.456
+ },
+ {
+  "id": "d067",
+  "title": "Mobile release: design note 2",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.84
+ },
+ {
+  "id": "d068",
+  "title": "Mobile release: runbook 2",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.945
+ },
+ {
+  "id": "d069",
+  "title": "Mobile release: postmortem 2",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.474
+ },
+ {
+  "id": "d070",
+  "title": "Mobile release: status update 2",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.664
+ },
+ {
+  "id": "d071",
+  "title": "Mobile release: RFC 2",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.061
+ },
+ {
+  "id": "d072",
+  "title": "Mobile release: meeting notes 2",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.701
+ },
+ {
+  "id": "d073",
+  "title": "Mobile release: design note 3",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.647
+ },
+ {
+  "id": "d074",
+  "title": "Mobile release: runbook 3",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "M. Castillo",
+  "sensitivity": "internal",
+  "opens": 0.993
+ },
+ {
+  "id": "d075",
+  "title": "Mobile release: postmortem 3",
+  "topic": "mobile",
+  "project": "Mobile release",
+  "author": "K. Mensah",
+  "sensitivity": "internal",
+  "opens": 0.822
+ },
+ {
+  "id": "d076",
+  "title": "Security audit: design note 1",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "restricted",
+  "opens": 0.285
+ },
+ {
+  "id": "d077",
+  "title": "Security audit: runbook 1",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.386
+ },
+ {
+  "id": "d078",
+  "title": "Security audit: postmortem 1",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.669
+ },
+ {
+  "id": "d079",
+  "title": "Security audit: status update 1",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "restricted",
+  "opens": 0.023
+ },
+ {
+  "id": "d080",
+  "title": "Security audit: RFC 1",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.462
+ },
+ {
+  "id": "d081",
+  "title": "Security audit: meeting notes 1",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.168
+ },
+ {
+  "id": "d082",
+  "title": "Security audit: design note 2",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "restricted",
+  "opens": 0.117
+ },
+ {
+  "id": "d083",
+  "title": "Security audit: runbook 2",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.059
+ },
+ {
+  "id": "d084",
+  "title": "Security audit: postmortem 2",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.768
+ },
+ {
+  "id": "d085",
+  "title": "Security audit: status update 2",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "restricted",
+  "opens": 0.129
+ },
+ {
+  "id": "d086",
+  "title": "Security audit: RFC 2",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.248
+ },
+ {
+  "id": "d087",
+  "title": "Security audit: meeting notes 2",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.391
+ },
+ {
+  "id": "d088",
+  "title": "Security audit: design note 3",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "restricted",
+  "opens": 0.871
+ },
+ {
+  "id": "d089",
+  "title": "Security audit: runbook 3",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "R. Okafor",
+  "sensitivity": "internal",
+  "opens": 0.081
+ },
+ {
+  "id": "d090",
+  "title": "Security audit: postmortem 3",
+  "topic": "security",
+  "project": "Security audit",
+  "author": "J. Novak",
+  "sensitivity": "internal",
+  "opens": 0.449
+ },
+ {
+  "id": "d091",
+  "title": "Data retention: design note 1",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.549
+ },
+ {
+  "id": "d092",
+  "title": "Data retention: runbook 1",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.883
+ },
+ {
+  "id": "d093",
+  "title": "Data retention: postmortem 1",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.819
+ },
+ {
+  "id": "d094",
+  "title": "Data retention: status update 1",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.864
+ },
+ {
+  "id": "d095",
+  "title": "Data retention: RFC 1",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.278
+ },
+ {
+  "id": "d096",
+  "title": "Data retention: meeting notes 1",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.415
+ },
+ {
+  "id": "d097",
+  "title": "Data retention: design note 2",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.359
+ },
+ {
+  "id": "d098",
+  "title": "Data retention: runbook 2",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.884
+ },
+ {
+  "id": "d099",
+  "title": "Data retention: postmortem 2",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.958
+ },
+ {
+  "id": "d100",
+  "title": "Data retention: status update 2",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.151
+ },
+ {
+  "id": "d101",
+  "title": "Data retention: RFC 2",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.176
+ },
+ {
+  "id": "d102",
+  "title": "Data retention: meeting notes 2",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.232
+ },
+ {
+  "id": "d103",
+  "title": "Data retention: design note 3",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.233
+ },
+ {
+  "id": "d104",
+  "title": "Data retention: runbook 3",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "T. Haddad",
+  "sensitivity": "internal",
+  "opens": 0.485
+ },
+ {
+  "id": "d105",
+  "title": "Data retention: postmortem 3",
+  "topic": "compliance",
+  "project": "Data retention",
+  "author": "L. Brandt",
+  "sensitivity": "internal",
+  "opens": 0.589
+ },
+ {
+  "id": "d106",
+  "title": "Pricing study: design note 1",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.263
+ },
+ {
+  "id": "d107",
+  "title": "Pricing study: runbook 1",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.004
+ },
+ {
+  "id": "d108",
+  "title": "Pricing study: postmortem 1",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.419
+ },
+ {
+  "id": "d109",
+  "title": "Pricing study: status update 1",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.369
+ },
+ {
+  "id": "d110",
+  "title": "Pricing study: RFC 1",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.566
+ },
+ {
+  "id": "d111",
+  "title": "Pricing study: meeting notes 1",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.953
+ },
+ {
+  "id": "d112",
+  "title": "Pricing study: design note 2",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.69
+ },
+ {
+  "id": "d113",
+  "title": "Pricing study: runbook 2",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.515
+ },
+ {
+  "id": "d114",
+  "title": "Pricing study: postmortem 2",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.618
+ },
+ {
+  "id": "d115",
+  "title": "Pricing study: status update 2",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.676
+ },
+ {
+  "id": "d116",
+  "title": "Pricing study: RFC 2",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.054
+ },
+ {
+  "id": "d117",
+  "title": "Pricing study: meeting notes 2",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.9
+ },
+ {
+  "id": "d118",
+  "title": "Pricing study: design note 3",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.78
+ },
+ {
+  "id": "d119",
+  "title": "Pricing study: runbook 3",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "S. Iyer",
+  "sensitivity": "internal",
+  "opens": 0.875
+ },
+ {
+  "id": "d120",
+  "title": "Pricing study: postmortem 3",
+  "topic": "research",
+  "project": "Pricing study",
+  "author": "A. Lindqvist",
+  "sensitivity": "internal",
+  "opens": 0.798
+ }
+]

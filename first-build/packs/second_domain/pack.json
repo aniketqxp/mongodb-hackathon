@@ -1,0 +1,42 @@
+{
+  "pack_id": "team_docs",
+  "name": "Team document recommender (second domain)",
+  "entity_types": {
+    "doc": {
+      "attrs": ["title", "topic", "project", "author", "sensitivity", "opens"],
+      "levels": ["project", "author", "topic"],
+      "describe": "{title}. {project} doc by {author}. Topic: {topic}.",
+      "popularity_attr": "opens"
+    }
+  },
+  "signal_types": {
+    "read_full": {"sign": 1, "weight": 1.0, "confidence": 0.9},
+    "opened": {"sign": 1, "weight": 0.4, "confidence": 0.5},
+    "starred": {"sign": 1, "weight": 2.0, "confidence": 1.0},
+    "dismissed": {"sign": -1, "weight": 0.5, "confidence": 0.8}
+  },
+  "derivation": {
+    "method": "decayed_sum",
+    "half_life": 14,
+    "threshold": 1.0,
+    "level_weights": {"project": 1.0, "author": 0.4, "topic": 0.7}
+  },
+  "decision_types": {
+    "digest": {"entity_type": "doc", "slate_size": 8, "candidates": 32, "diversity": {"attr": "project", "max": 3}}
+  },
+  "scope_key": "workspace",
+  "roles": {
+    "lead": {"read": ["memory", "history", "why"], "write": ["directives"]},
+    "staff": {"read": ["why"], "write": []}
+  },
+  "gate_rules": [
+    {"scope": {"attr": "clearance", "op": "lt", "value": 2},
+     "entity": {"attr": "sensitivity", "op": "eq", "value": "restricted"},
+     "reason": "restricted doc; workspace clearance below 2"}
+  ],
+  "directive_bindings": {
+    "block": {"words": ["hide", "stop suggesting", "mute"], "targets": ["project", "author", "topic"]},
+    "boost": {"words": ["prioritise", "surface more", "pin"], "targets": ["project", "author", "topic"]},
+    "forget": {"words": ["forget", "that was a one-off", "drop what you learned"], "targets": ["project", "author", "topic"]}
+  }
+}
